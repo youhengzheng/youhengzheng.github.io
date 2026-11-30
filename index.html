@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youheng Zheng</title>
+<meta name="description" content="Youheng Zheng – applied math &amp; history at Yale.">
+<link rel="canonical" href="https://youhengzheng.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Youheng Zheng">
+<meta property="og:description" content="applied math &amp; history at Yale">
+<meta property="og:url" content="https://youhengzheng.github.io/">
+<meta property="og:image" content="https://youhengzheng.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Person", "name": "Youheng Zheng",
+ "url": "https://youhengzheng.github.io/",
+ "affiliation": {"@type": "CollegeOrUniversity", "name": "Yale University"},
+ "sameAs": ["https://www.linkedin.com/in/youheng-zheng-749816335", "https://x.com/YouhengZheng"]}
+</script>
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!--
+  [DRAFT — rewrite in your words]
+
+  Hello. This page is hand-written: a few HTML files, one small
+  stylesheet, and a small script that does nothing but the splash.
+
+  The little figure is me. It lives in the o of my name, with the
+  pressure washer. Hover over pressure washing and it comes out to
+  wash your screen.
+
+  The hammer is a drawing I made in ninth grade. It is called Hard Headed.
+  It is the same idea as my 2025 paper (arXiv:2510.16027): you stay on
+  course by being corrected again and again, and you drive a nail by
+  hitting it again and again.
+-->
+<body class="home">
+
+<main>
+
+<h1>Youheng Zheng</h1>
+
+<p class="lede">applied math &amp; history at Yale</p>
+
+<figure class="plate" id="hard-headed">
+  <img src="hard-headed.jpg" width="760" height="519" alt="A graphite drawing of a claw hammer lying on a wooden board, with three nails beside it">
+  <figcaption><i>Hard Headed</i>, 2023</figcaption>
+</figure>
+
+<ul class="ledger timeline">
+  <li><time class="m">2026–</time><span>Bichen Zhang Lab – researching hologram algorithms for optical tweezers</span></li>
+  <li><span class="m"></span><span>Alexander Hamilton Society – Spykman Fellow</span></li>
+  <li><span class="m"></span><span>Yale Blockchain Investments – working with Pantera Capital</span></li>
+  <li class="era"><time class="m">2025</time><span>BU RISE – <a href="https://arxiv.org/abs/2510.16027">research paper</a></span></li>
+  <li><span class="m"></span><span>HMMT Integration Bee – one point short<sup><a href="stories.html#n1" id="r1">1</a></sup></span></li>
+  <li class="era"><time class="m">2022–26</time><span>CFC Cleaners – <span class="wash">pressure&nbsp;washing</span> in Memphis<sup><a href="stories.html#n2" id="r2">2</a></sup></span></li>
+  <li><time class="m">2021–25</time><span>5× AIME qualifier</span></li>
+  <li><span class="m">HQ</span><span>Memphis <svg class="to" viewBox="0 0 22 12" role="img" aria-label="to"><path d="M1 6h19M15 1.5 20 6l-5 4.5"/></svg> New Haven</span></li>
+</ul>
+<p class="more"><a href="questions.html">Questions</a> · <a href="beliefs.html">Beliefs</a> · <a href="stories.html">Stories</a> · <a href="shelf.html">Shelf</a> · <a href="research.html">Research</a> · <a href="quotes.html">Quotes</a></p>
+
+<p class="contact"><a href="mailto:youheng.zheng22@gmail.com" aria-live="polite">email</a> · <a href="https://www.linkedin.com/in/youheng-zheng-749816335">linkedin</a> · <a href="https://x.com/YouhengZheng">x</a></p>
+
+<p class="stamp">Last <span class="wash">pressure-washed</span> on <time datetime="2026-11-30">30 November 2026</time>.</p>
+
+</main>
+
+<script>
+/* Clicking "email" copies the address and says so; if nothing can copy, the mail app opens. */
+for (const a of document.querySelectorAll('.contact a[href^="mailto:"]'))
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    if (a.dataset.busy) return;
+    const addr = a.href.slice(7), said = () => {
+      const t = a.textContent; a.dataset.busy = 1; a.textContent = 'email copied';
+      setTimeout(() => { a.textContent = t; delete a.dataset.busy; }, 1600);
+    };
+    let ok = false;
+    try {
+      const t = document.createElement('textarea');
+      t.value = addr; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove();
+    } catch (_) {}
+    if (ok) said();
+    else if (navigator.clipboard) navigator.clipboard.writeText(addr).then(said, () => location.href = a.href);
+    else location.href = a.href;
+  });
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="on-paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".925 0 0 0 0 0 .882 0 0 0 0 0 .792 0 0 0 0 0 1 0"/></filter></svg>
+<script src="lab/ink.js" defer></script>
+<script src="lab/splash-lab.js" data-art="sketch" data-aim="lab/sketch-aim.webp" data-rest="lab/sketch-rest.webp" data-noz="lab/sketch-noz.webp" data-nozzle=".446,.2463" defer></script>

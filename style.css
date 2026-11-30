@@ -1,0 +1,109 @@
+/* Youheng Zheng. The page is cream paper, as Leonardo's were, written in sepia ink. Every link
+   is in the red chalk the figure is drawn in, and stays that colour once visited. Purple (quantum,
+   from the paper's figures) is kept for the Research page and for selected text.
+   Type: Newsreader, for the name and everything else (SIL Open Font License, see fonts/). */
+
+@font-face { font-family: "Text"; src: url(fonts/text-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Text"; src: url(fonts/text-400i.woff2) format("woff2"); font-style: italic; font-display: swap; }
+
+:root { --paper: #ece1ca; --ink: #2a1c12; --quiet: #77634e; --chalk: #93402a; --purple: #5b2a86; --rule: #d6c4a2;
+  --ml: max(5.4em, 12vw); }
+html { background: var(--paper); color: var(--ink); }
+body::after { content: ""; position: fixed; inset: 0; z-index: 5; pointer-events: none; background: url(paper.webp); }   /* the paper's grain */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; padding: 7vh 1.25em 6em;
+  font: 20px/1.5 "Text", Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+}
+main { max-width: 32em; position: relative; }
+
+h1 { font-size: 1.7em; font-weight: 400; line-height: 1.12; letter-spacing: -.01em; margin: 0 0 .4em; }
+.home h1 { font-size: 2.6em; line-height: 1.05; letter-spacing: -.015em; }
+h2 { font-size: 1.16em; font-weight: 400; margin: 1.9em 0 .45em; scroll-margin-top: 1em; }
+.lede { font-size: 1.16em; line-height: 1.42; margin: 0; }
+a, a:visited { color: var(--chalk); text-decoration-thickness: 1px; text-underline-offset: .17em; }
+::selection { background: var(--purple); color: #fff; }
+
+/* The paper's three circles, on the Research page. */
+.orbit { width: 284px; max-width: 100%; margin: 0 0 1.3em -22px; }
+.orbit img { display: block; width: 100%; height: auto; }
+
+/* The drawing sits on the page itself: its white becomes the page's cream (the filter is in index.html). */
+.plate { margin: 1.4em 0 0; width: 66%; max-width: 20em; }
+.plate img { display: block; width: 100%; height: auto; filter: url(#on-paper); }
+.plate figcaption { position: relative; font-size: .78em; color: var(--quiet); text-align: right; margin: -1.3em 2.6em 0 0; }
+
+/* Dates and numbers live in a column of their own. */
+.ledger { list-style: none; padding: 0; margin: 0; }
+.ledger li { display: grid; grid-template-columns: 3.1em minmax(0, 1fr); column-gap: .6em;
+  align-items: baseline; margin: 0 0 .5em; }
+.ledger .m { color: var(--quiet); font-size: .84em; white-space: nowrap;
+  font-variant-numeric: tabular-nums; }
+
+/* The front page's timeline has no headings. One thread runs down beside the dates, with a dot
+   at each date, and there is a little more room where one stretch of years gives way to the next. */
+.timeline { position: relative; margin-top: 2.2em; }
+.timeline li { position: relative; column-gap: 1.2em; }
+.timeline .era { margin-top: 1.4em; }
+.timeline .m { text-align: right; }
+.timeline::before, .timeline li:has(> .m:not(:empty))::before { content: ""; position: absolute; left: 3.7em; top: .77em; }
+.timeline::before { bottom: .73em; border-left: 1px solid color-mix(in srgb, var(--quiet) 45%, transparent); }
+.timeline li:has(> .m:not(:empty))::before { width: 7px; height: 7px; margin: -3.5px 0 0 -3px; box-sizing: border-box;
+  border: 1px solid var(--quiet); border-radius: 50%; background: var(--paper); }
+
+/* Hover over (or tap) these words and the figure comes out to wash the screen (lab/splash-lab.js).
+   The text it goes back into takes on its red chalk for a moment, then dries. */
+.washable .wash { text-decoration: underline dotted rgb(147 64 42 / .55); text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+.washable .wash:hover { text-decoration-color: var(--chalk); }
+.home h1, .wash { transition: color 1.6s; }
+.home h1.glow, .wash.glow { color: var(--chalk); transition-duration: .3s; }
+
+/* Quotes: each on its own, the opening mark hung in the margin, who said it underneath. */
+.intro { color: var(--quiet); margin: 0; }
+.quotes { margin-top: 2em; }
+.quotes figure { margin: 0 0 1.7em; }
+.quotes blockquote { margin: 0; }
+.quotes blockquote p { margin: 0; text-indent: -.4em; }
+.quotes figcaption { margin-top: .3em; font-size: .84em; color: var(--quiet); }
+
+sup { line-height: 0; font-size: .7em; }
+sup a { text-decoration: none; padding: 0 .12em; }
+.more { margin-top: 2.2em; }
+.more a { white-space: nowrap; }
+.contact { color: #b9a688; word-spacing: .3em; }
+.contact a, .contact a:visited { color: var(--quiet); text-decoration-color: #cdb999; word-spacing: normal; }
+.contact a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.to { width: 1.05em; height: .6em; vertical-align: -.04em; fill: none; stroke: currentColor;
+  stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.stamp { color: var(--quiet); font-size: .84em; }
+.notes { margin: 3em 0 0; padding: 1em 0 0 1.2em; border-top: 1px solid var(--rule); font-size: .84em; color: #3d2e22; }
+.notes li { margin-bottom: .45em; }
+.notes a[href^="#r"] { text-decoration: none; }
+.ret, .ret:visited { color: var(--quiet); text-decoration: none; }
+.back { font-size: .9em; margin: 0 0 2.5em; }
+.draft { color: var(--quiet); }
+
+/* Wider: hang the dates in the left margin. */
+@media (min-width: 760px) {
+  main { margin-left: var(--ml); }
+  .ledger li { grid-template-columns: 3.5em minmax(0, 1fr); column-gap: .9em; margin-left: -4.4em; }
+  .timeline li { column-gap: 1.3em; margin-left: -4.8em; }
+  .timeline::before { left: -.65em; }
+  .timeline li:has(> .m:not(:empty))::before { left: 4.15em; }
+}
+/* Widest: the drawing moves beside the text, level with the top of the page. */
+@media (min-width: 1200px) {
+  .plate { position: absolute; top: 0; left: calc(100% + 4vw); margin: 0; max-width: none;
+    width: min(400px, calc(100vw - 100% - var(--ml) - 1.25em - 9vw)); }
+}
+@media (max-width: 759px) {
+  body { font-size: 17.5px; padding-top: 1.5em; }
+  .home h1 { font-size: 2.45em; }
+  .lede { font-size: 1.08em; }
+  .plate figcaption { margin-top: -.8em; }   /* the smaller drawing has a thinner faded edge */
+}
+@media print {
+  body { padding: 0; } main { margin: 0; }
+  .plate { position: static; width: 60%; }
+  a { color: inherit; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; }
+}
