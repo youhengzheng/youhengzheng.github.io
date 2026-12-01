@@ -69,6 +69,7 @@ sup { line-height: 0; font-size: .7em; }
 sup a { text-decoration: none; padding: 0 .12em; }
 .more { margin-top: 2.2em; }
 .more a { white-space: nowrap; }
+.nobr { white-space: nowrap; }
 .contact { color: #b9a688; word-spacing: .3em; }
 .contact a, .contact a:visited { color: var(--quiet); text-decoration-color: #cdb999; word-spacing: normal; }
 .contact a:hover { color: var(--ink); text-decoration-color: currentColor; }
