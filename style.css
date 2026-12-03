@@ -40,14 +40,15 @@ a, a:visited { color: var(--chalk); text-decoration-thickness: 1px; text-underli
   font-variant-numeric: tabular-nums; }
 
 /* The front page's timeline has no headings. One thread runs down beside the dates, with a dot
-   at each date, and there is a little more room where one stretch of years gives way to the next. */
+   at each date and one to end it on the last line, and there is a little more room where one
+   stretch of years gives way to the next. */
 .timeline { position: relative; margin-top: 2.2em; }
 .timeline li { position: relative; column-gap: 1.2em; }
 .timeline .era { margin-top: 1.4em; }
 .timeline .m { text-align: right; }
-.timeline::before, .timeline li:has(> .m:not(:empty))::before { content: ""; position: absolute; left: 3.7em; top: .77em; }
+.timeline::before, .timeline li:is(:has(> .m:not(:empty)), :last-child)::before { content: ""; position: absolute; left: 3.7em; top: .77em; }
 .timeline::before { bottom: .73em; border-left: 1px solid color-mix(in srgb, var(--quiet) 45%, transparent); }
-.timeline li:has(> .m:not(:empty))::before { width: 7px; height: 7px; margin: -3.5px 0 0 -3px; box-sizing: border-box;
+.timeline li:is(:has(> .m:not(:empty)), :last-child)::before { width: 7px; height: 7px; margin: -3.5px 0 0 -3px; box-sizing: border-box;
   border: 1px solid var(--quiet); border-radius: 50%; background: var(--paper); }
 
 /* Hover over (or tap) these words and the figure comes out to wash the screen (lab/splash-lab.js).
@@ -89,7 +90,7 @@ sup a { text-decoration: none; padding: 0 .12em; }
   .ledger li { grid-template-columns: 3.5em minmax(0, 1fr); column-gap: .9em; margin-left: -4.4em; }
   .timeline li { column-gap: 1.3em; margin-left: -4.8em; }
   .timeline::before { left: -.65em; }
-  .timeline li:has(> .m:not(:empty))::before { left: 4.15em; }
+  .timeline li:is(:has(> .m:not(:empty)), :last-child)::before { left: 4.15em; }
 }
 /* Widest: the drawing moves beside the text, level with the top of the page. */
 @media (min-width: 1200px) {
