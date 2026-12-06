@@ -27,7 +27,12 @@ a, a:visited { color: var(--chalk); text-decoration-thickness: 1px; text-underli
 .orbit { width: 284px; max-width: 100%; margin: 0 0 1.3em -22px; }
 .orbit img { display: block; width: 100%; height: auto; }
 
-/* The CFC Cleaners photos, one after another, each the full width of the text. */
+/* The CFC Cleaners page: its logo beside the heading, then the photos one after another,
+   each the full width of the text. */
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.brand h1 { white-space: nowrap; }
+.brand p { margin: 0; }
+.brand img { flex: 0 1 7.5em; min-width: 4em; height: auto; }   /* on the narrowest phones the logo gives way, not the name */
 .photos { margin: 1.6em 0 0; }
 .photos img { display: block; width: 100%; height: auto; margin: 0 0 1em; }
 
@@ -103,6 +108,7 @@ sup a { text-decoration: none; padding: 0 .12em; }
 }
 @media (max-width: 759px) {
   body { font-size: 17.5px; padding-top: 1.5em; }
+  .brand img { flex-basis: 5.6em; }
   .home h1 { font-size: 2.45em; }
   .lede { font-size: 1.08em; }
   .plate figcaption { margin-top: -.8em; }   /* the smaller drawing has a thinner faded edge */
