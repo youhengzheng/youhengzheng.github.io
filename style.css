@@ -37,9 +37,9 @@ main.wide { max-width: 46em; }
 .photos img { display: block; width: 100%; height: auto; }
 /* They lie on the paper like red-chalk prints, to go with the figure on the front page: toned to
    the chalk, multiplied into the cream, edges feathered, each set down at a slight angle. Hover
-   over one, or tap it, and it is washed back to its colours at once (the crest too); it dries
-   more slowly. */
-.photos img, .brand img { filter: sepia(1) saturate(1.25) hue-rotate(-12deg) contrast(.95) brightness(1.02);
+   over one, or tap it, and it is washed back to its colours at once; it dries more slowly.
+   The crest keeps its own colours. */
+.photos img { filter: sepia(1) saturate(1.25) hue-rotate(-12deg) contrast(.95) brightness(1.02);
   mix-blend-mode: multiply; transition: filter .5s ease; cursor: pointer; }
 .photos img { --edge: linear-gradient(to right, transparent, #000 3.5%, #000 96.5%, transparent), linear-gradient(transparent, #000 3.5%, #000 96.5%, transparent);
   -webkit-mask-image: var(--edge); -webkit-mask-composite: source-in; mask-image: var(--edge); mask-composite: intersect; }
@@ -48,9 +48,9 @@ main.wide { max-width: 46em; }
 .photos > :nth-child(2) { --r1: .6deg; --r2: -.8deg; --r3: .4deg; }
 .photos > :nth-child(3) > :first-child { --r1: -.45deg; --r2: .75deg; --r3: -.6deg; }
 .photos > :nth-child(3) > :last-child { --r1: .5deg; --r2: -.4deg; --r3: .65deg; }
-.photos img.washed, .brand img.washed { filter: none; transition-duration: .15s; }
-@media (hover: hover) { .photos img:hover, .brand img:hover { filter: none; transition-duration: .15s; } }
-@media (prefers-reduced-motion: reduce) { .photos img, .brand img { transition: none; } }
+.photos img.washed { filter: none; transition-duration: .15s; }
+@media (hover: hover) { .photos img:hover { filter: none; transition-duration: .15s; } }
+@media (prefers-reduced-motion: reduce) { .photos img { transition: none; } }
 
 /* The drawing sits on the page itself: its white becomes the page's cream (the filter is in index.html). */
 .plate { margin: 1.4em 0 0; width: 66%; max-width: 20em; }
