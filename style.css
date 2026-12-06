@@ -26,6 +26,7 @@ a, a:visited { color: var(--chalk); text-decoration-thickness: 1px; text-underli
 /* The paper's three circles, on the Research page. */
 .orbit { width: 284px; max-width: 100%; margin: 0 0 1.3em -22px; }
 .orbit img { display: block; width: 100%; height: auto; }
+.paper { font-size: 1.16em; line-height: 1.3; margin: 0 0 .35em; }
 
 /* The CFC Cleaners page is wider: its logo beside the heading, then the photos in two columns,
    like a journal page, each photo keeping its own shape. */
@@ -37,6 +38,20 @@ main.wide { max-width: 46em; }
 .photos { display: flex; align-items: flex-start; gap: .7em; margin: 1.6em 0 0; }
 .photos > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .7em; }
 .photos img { display: block; width: 100%; height: auto; }
+/* They lie on the paper like red-chalk prints, to go with the figure on the front page: toned to
+   the chalk, multiplied into the cream, edges feathered, each set down at a slight angle. Hover
+   over one, or tap it, and it is washed back to its colours (the logo too). */
+.photos img, .brand img { filter: sepia(1) saturate(1.25) hue-rotate(-12deg) contrast(.95) brightness(1.02);
+  mix-blend-mode: multiply; transition: filter 1.2s ease, rotate 1.2s ease; cursor: pointer; }
+.photos img { --edge: linear-gradient(to right, transparent, #000 3.5%, #000 96.5%, transparent), linear-gradient(transparent, #000 3.5%, #000 96.5%, transparent);
+  -webkit-mask-image: var(--edge); -webkit-mask-composite: source-in; mask-image: var(--edge); mask-composite: intersect; }
+.photos > div:first-child > img:nth-child(4n+1) { rotate: -.7deg; } .photos > div:first-child > img:nth-child(4n+2) { rotate: .5deg; }
+.photos > div:first-child > img:nth-child(4n+3) { rotate: -.35deg; } .photos > div:first-child > img:nth-child(4n) { rotate: .8deg; }
+.photos > div:last-child > img:nth-child(4n+1) { rotate: .6deg; } .photos > div:last-child > img:nth-child(4n+2) { rotate: -.8deg; }
+.photos > div:last-child > img:nth-child(4n+3) { rotate: .4deg; } .photos > div:last-child > img:nth-child(4n) { rotate: -.5deg; }
+.photos img.washed, .brand img.washed { filter: none; rotate: 0deg; }
+@media (hover: hover) { .photos img:hover, .brand img:hover { filter: none; rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { .photos img, .brand img { transition: none; } }
 
 /* The drawing sits on the page itself: its white becomes the page's cream (the filter is in index.html). */
 .plate { margin: 1.4em 0 0; width: 66%; max-width: 20em; }
@@ -70,7 +85,6 @@ main.wide { max-width: 46em; }
 .home h1.glow, .wash.glow { color: var(--chalk); transition-duration: .3s; }
 
 /* Quotes: each on its own, the opening mark hung in the margin, who said it underneath. */
-.intro { color: var(--quiet); margin: 0; }
 .quotes { margin-top: 2em; }
 .quotes figure { margin: 0 0 1.7em; }
 .quotes blockquote { margin: 0; }
