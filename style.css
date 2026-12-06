@@ -27,9 +27,9 @@ a, a:visited { color: var(--chalk); text-decoration-thickness: 1px; text-underli
 .orbit { width: 284px; max-width: 100%; margin: 0 0 1.3em -22px; }
 .orbit img { display: block; width: 100%; height: auto; }
 
-/* The CFC Cleaners photos, the full width of the text. */
+/* The CFC Cleaners photos, one after another, each the full width of the text. */
 .photos { margin: 1.6em 0 0; }
-.photos img { display: block; width: 100%; height: auto; }
+.photos img { display: block; width: 100%; height: auto; margin: 0 0 1em; }
 
 /* The drawing sits on the page itself: its white becomes the page's cream (the filter is in index.html). */
 .plate { margin: 1.4em 0 0; width: 66%; max-width: 20em; }
