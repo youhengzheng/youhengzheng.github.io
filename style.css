@@ -1,6 +1,6 @@
 /* Youheng Zheng. The page is cream paper, as Leonardo's were, written in sepia ink. Every link
    is in the red chalk the figure is drawn in, and stays that colour once visited. Purple (quantum,
-   from the paper's figures) is kept for the Research page and for selected text.
+   from the paper's figures) is kept for selected text.
    Type: Newsreader, for the name and everything else (SIL Open Font License, see fonts/). */
 
 @font-face { font-family: "Text"; src: url(fonts/text-400.woff2) format("woff2"); font-display: swap; }
@@ -23,34 +23,33 @@ h2 { font-size: 1.16em; font-weight: 400; margin: 1.9em 0 .45em; scroll-margin-t
 a, a:visited { color: var(--chalk); text-decoration-thickness: 1px; text-underline-offset: .17em; }
 ::selection { background: var(--purple); color: #fff; }
 
-/* The paper's three circles, on the Research page. */
-.orbit { width: 284px; max-width: 100%; margin: 0 0 1.3em -22px; }
-.orbit img { display: block; width: 100%; height: auto; }
-.paper { font-size: 1.16em; line-height: 1.3; margin: 0 0 .35em; }
-
-/* The CFC Cleaners page is wider: its logo beside the heading, then the photos in two columns,
-   like a journal page, each photo keeping its own shape. */
+/* The CFC Cleaners page is wider: the crest to the left of the name, as on a university's
+   letterhead, then the photos in three columns, each photo keeping its own shape. The third column
+   comes in two halves, which a phone sets under the first two, so that it shows two columns. */
 main.wide { max-width: 46em; }
-.brand { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
-.brand h1 { white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: .8em; }
+.brand img { flex: none; width: 4.6em; height: auto; }
+.brand h1 { white-space: nowrap; margin-bottom: .1em; }
 .brand p { margin: 0; }
-.brand img { flex: 0 1 7.5em; min-width: 4em; height: auto; }   /* on the narrowest phones the logo gives way, not the name */
 .photos { display: flex; align-items: flex-start; gap: .7em; margin: 1.6em 0 0; }
-.photos > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .7em; }
+.photos div { display: flex; flex-direction: column; gap: .7em; min-width: 0; }
+.photos > div { flex: 1 1 0; }
 .photos img { display: block; width: 100%; height: auto; }
 /* They lie on the paper like red-chalk prints, to go with the figure on the front page: toned to
    the chalk, multiplied into the cream, edges feathered, each set down at a slight angle. Hover
-   over one, or tap it, and it is washed back to its colours (the logo too). */
+   over one, or tap it, and it is washed back to its colours at once (the crest too); it dries
+   more slowly. */
 .photos img, .brand img { filter: sepia(1) saturate(1.25) hue-rotate(-12deg) contrast(.95) brightness(1.02);
-  mix-blend-mode: multiply; transition: filter 1.2s ease, rotate 1.2s ease; cursor: pointer; }
+  mix-blend-mode: multiply; transition: filter .5s ease; cursor: pointer; }
 .photos img { --edge: linear-gradient(to right, transparent, #000 3.5%, #000 96.5%, transparent), linear-gradient(transparent, #000 3.5%, #000 96.5%, transparent);
   -webkit-mask-image: var(--edge); -webkit-mask-composite: source-in; mask-image: var(--edge); mask-composite: intersect; }
-.photos > div:first-child > img:nth-child(4n+1) { rotate: -.7deg; } .photos > div:first-child > img:nth-child(4n+2) { rotate: .5deg; }
-.photos > div:first-child > img:nth-child(4n+3) { rotate: -.35deg; } .photos > div:first-child > img:nth-child(4n) { rotate: .8deg; }
-.photos > div:last-child > img:nth-child(4n+1) { rotate: .6deg; } .photos > div:last-child > img:nth-child(4n+2) { rotate: -.8deg; }
-.photos > div:last-child > img:nth-child(4n+3) { rotate: .4deg; } .photos > div:last-child > img:nth-child(4n) { rotate: -.5deg; }
-.photos img.washed, .brand img.washed { filter: none; rotate: 0deg; }
-@media (hover: hover) { .photos img:hover, .brand img:hover { filter: none; rotate: 0deg; } }
+.photos img:nth-child(3n+1) { rotate: var(--r1); } .photos img:nth-child(3n+2) { rotate: var(--r2); } .photos img:nth-child(3n) { rotate: var(--r3); }
+.photos > :nth-child(1) { --r1: -.7deg; --r2: .5deg; --r3: -.35deg; }
+.photos > :nth-child(2) { --r1: .6deg; --r2: -.8deg; --r3: .4deg; }
+.photos > :nth-child(3) > :first-child { --r1: -.45deg; --r2: .75deg; --r3: -.6deg; }
+.photos > :nth-child(3) > :last-child { --r1: .5deg; --r2: -.4deg; --r3: .65deg; }
+.photos img.washed, .brand img.washed { filter: none; transition-duration: .15s; }
+@media (hover: hover) { .photos img:hover, .brand img:hover { filter: none; transition-duration: .15s; } }
 @media (prefers-reduced-motion: reduce) { .photos img, .brand img { transition: none; } }
 
 /* The drawing sits on the page itself: its white becomes the page's cream (the filter is in index.html). */
@@ -124,7 +123,9 @@ sup a { text-decoration: none; padding: 0 .12em; }
 }
 @media (max-width: 759px) {
   body { font-size: 17.5px; padding-top: 1.5em; }
-  .brand img { flex-basis: 5.6em; }
+  .brand img { width: 4em; }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; }
+  .photos > :nth-child(3) { display: contents; }   /* its two halves go under the first two columns */
   .home h1 { font-size: 2.45em; }
   .lede { font-size: 1.08em; }
   .plate figcaption { margin-top: -.8em; }   /* the smaller drawing has a thinner faded edge */
