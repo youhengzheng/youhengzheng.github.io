@@ -24,9 +24,9 @@ a, a:visited { color: var(--chalk); text-decoration-thickness: 1px; text-underli
 ::selection { background: var(--purple); color: #fff; }
 
 /* The CFC Cleaners page is wider and fills the page: the crest to the left of the name, as on a
-   university's letterhead; then the before-and-after pairs, each before beside its after; then the
-   other photos in four columns, each keeping its own shape. Narrower screens show two columns:
-   one pair to a line, and the four columns two above two. */
+   university's letterhead; then the before-and-after pairs, each before beside its after and every
+   photo square; then the other photos in four columns, each keeping its own shape. Narrower
+   screens show two columns: one pair to a line, and the four columns two above two. */
 main.wide { max-width: 72em; }
 .brand { display: flex; align-items: center; gap: .8em; }
 .brand img { flex: none; width: 4.6em; height: auto; }
@@ -36,6 +36,7 @@ main.wide { max-width: 72em; }
 .photos { display: flex; align-items: flex-start; gap: .7em; margin: 2.4em 0 0; }
 .photos > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .7em; }
 .pairs img, .photos img { display: block; width: 100%; height: auto; }
+.pairs img { aspect-ratio: 1; object-fit: cover; }
 
 /* The drawing sits on the page itself: its white becomes the page's cream (the filter is in index.html). */
 .plate { margin: 1.4em 0 0; width: 66%; max-width: 20em; }
