@@ -23,18 +23,19 @@ h2 { font-size: 1.16em; font-weight: 400; margin: 1.9em 0 .45em; scroll-margin-t
 a, a:visited { color: var(--chalk); text-decoration-thickness: 1px; text-underline-offset: .17em; }
 ::selection { background: var(--purple); color: #fff; }
 
-/* The CFC Cleaners page is wider: the crest to the left of the name, as on a university's
-   letterhead, then the photos in three columns, each photo keeping its own shape. The third column
-   comes in two halves, which a phone sets under the first two, so that it shows two columns. */
-main.wide { max-width: 46em; }
+/* The CFC Cleaners page is wider and fills the page: the crest to the left of the name, as on a
+   university's letterhead; then the before-and-after pairs, each before beside its after; then the
+   other photos in four columns, each keeping its own shape. Narrower screens show two columns:
+   one pair to a line, and the four columns two above two. */
+main.wide { max-width: 72em; }
 .brand { display: flex; align-items: center; gap: .8em; }
 .brand img { flex: none; width: 4.6em; height: auto; }
 .brand h1 { white-space: nowrap; margin-bottom: .1em; }
 .brand p { margin: 0; }
-.photos { display: flex; align-items: flex-start; gap: .7em; margin: 1.6em 0 0; }
-.photos div { display: flex; flex-direction: column; gap: .7em; min-width: 0; }
-.photos > div { flex: 1 1 0; }
-.photos img { display: block; width: 100%; height: auto; }
+.pairs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7em; margin: 1.6em 0 0; }
+.photos { display: flex; align-items: flex-start; gap: .7em; margin: 2.4em 0 0; }
+.photos > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .7em; }
+.pairs img, .photos img { display: block; width: 100%; height: auto; }
 
 /* The drawing sits on the page itself: its white becomes the page's cream (the filter is in index.html). */
 .plate { margin: 1.4em 0 0; width: 66%; max-width: 20em; }
@@ -95,6 +96,7 @@ sup a { text-decoration: none; padding: 0 .12em; }
 /* Wider: hang the dates in the left margin. */
 @media (min-width: 760px) {
   main { margin-left: var(--ml); }
+  main.wide { margin-right: var(--ml); }   /* as wide a margin on the right as on the left */
   .ledger li { grid-template-columns: 3.5em minmax(0, 1fr); column-gap: .9em; margin-left: -4.4em; }
   .timeline li { column-gap: 1.3em; margin-left: -4.8em; }
   .timeline::before { left: -.65em; }
@@ -105,11 +107,12 @@ sup a { text-decoration: none; padding: 0 .12em; }
   .plate { position: absolute; top: 0; left: calc(100% + 4vw); margin: 0; max-width: none;
     width: min(400px, calc(100vw - 100% - var(--ml) - 1.25em - 9vw)); }
 }
+@media (max-width: 1099px) {
+  .pairs, .photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 759px) {
   body { font-size: 17.5px; padding-top: 1.5em; }
   .brand img { width: 4em; }
-  .photos { display: grid; grid-template-columns: 1fr 1fr; }
-  .photos > :nth-child(3) { display: contents; }   /* its two halves go under the first two columns */
   .home h1 { font-size: 2.45em; }
   .lede { font-size: 1.08em; }
   .plate figcaption { margin-top: -.8em; }   /* the smaller drawing has a thinner faded edge */
